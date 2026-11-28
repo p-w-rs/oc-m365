@@ -5,7 +5,7 @@ channels, OneDrive and SharePoint files, and people — through Microsoft Graph,
 as the signed-in user. Anything other people see (sending mail, replies, meeting
 invitations, Teams messages, sharing links) asks first by default, and the
 built-in `m365` skill teaches agents to draft first and keep requests small.
-macOS and Linux; OpenCode 2.2.6+ and Pixi.
+macOS and Linux; the current OpenCode (2.4.2) and Pixi.
 
 ## Sign-in
 
@@ -48,7 +48,7 @@ GUI (`/m365`, the Review-pane **+** menu, or **Settings → Microsoft 365**);
 
 ## Install
 
-Requires [OpenCode](https://opencode.ai) 2.2.6+ (CLI or Desktop) and [Pixi](https://pixi.sh); macOS or Linux.
+Requires the current [OpenCode](https://opencode.ai) (2.4.2; CLI or Desktop) and [Pixi](https://pixi.sh); macOS or Linux.
 
 ```sh
 git clone https://github.com/p-w-rs/oc-m365.git && cd oc-m365
@@ -71,5 +71,5 @@ Updating: `git pull && pixi run --locked install`. Accounts, sign-ins and permis
 
 ```sh
 pixi run --locked test            # fake Microsoft identity platform + Graph
-pixi run --locked smoke-host      # real OpenCode 2.2.6 CLI, scripted model, fake Microsoft
+pixi run --locked smoke-host      # real OpenCode CLI (pinned in the script), scripted model, fake Microsoft
 ```
