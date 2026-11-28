@@ -51,11 +51,11 @@ GUI (`/m365`, the Review-pane **+** menu, or **Settings → Microsoft 365**);
 Requires the current [OpenCode](https://opencode.ai) (2.4.2; CLI or Desktop) and [Pixi](https://pixi.sh); macOS or Linux.
 
 ```sh
-git clone https://github.com/p-w-rs/oc-m365.git && cd oc-m365
+pixi exec git clone https://github.com/p-w-rs/oc-m365.git && cd oc-m365   # git from conda-forge
 pixi run --locked install          # runs the tests, then installs a verified snapshot into your OpenCode config
 ```
 
-Restart OpenCode (or `/reload`). Then open **Settings → Microsoft 365** (or `/m365` in a session) and add an account, or from a terminal: `pixi run signin work --tenant company.com --email you@company.com`.
+OpenCode picks up the change by itself (or use `/reload`). Then open **Settings → Microsoft 365** (or `/m365` in a session) and add an account, or from a terminal: `pixi run signin work --tenant company.com --email you@company.com`.
 Agents can also set things up for you when you ask.
 
 ```sh
@@ -64,7 +64,7 @@ pixi run --locked rollback         # back to the previous snapshot
 pixi run --locked uninstall        # removes only this plugin's entry; your data stays
 ```
 
-Updating: `git pull && pixi run --locked install`. Accounts, sign-ins and permissions live in
+Updating: `pixi exec git pull && pixi run --locked install`. Accounts, sign-ins and permissions live in
 `~/.local/share/oc-m365` and survive updates; move them between computers with **Export** / **Import** in the view.
 
 ## Development
