@@ -26,9 +26,11 @@ export const USAGE = [
   "Sending mail, invitations, posting in Teams and sharing files are seen by others: they ask the user by default. Draft first and show the user.",
 ].join("\n")
 
+// The tool description carries only facts that rarely change. Every change of a tool description makes providers
+// re-read every session's whole conversation, so live numbers stay in the tool's result.
 function describe(account: Account, discovery: Discovery | undefined): string {
   const who = discovery?.name ? `${discovery.name} <${discovery.email ?? discovery.upn}>` : "not signed in"
-  return `  ${account.id}: ${who} in ${account.tenant}${discovery?.unread !== undefined ? `; ${discovery.unread} unread in Inbox` : ""}${account.label ? ` (${account.label})` : ""}${discovery?.error ? ` [problem: ${discovery.error.slice(0, 160)}]` : ""}`
+  return `  ${account.id}: ${who} in ${account.tenant}${account.label ? ` (${account.label})` : ""}${discovery?.error ? ` [problem: ${discovery.error.slice(0, 160)}]` : ""}`
 }
 
 export function inventory(accounts: readonly Account[], discovery: Record<string, Discovery>): string {

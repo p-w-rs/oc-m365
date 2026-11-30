@@ -95,7 +95,8 @@ test("browser sign-in (PKCE, localhost redirect); inventory shows who and unread
   assert.equal(work.unreadInbox, 3)
   assert.ok(work.grantedPermissions.includes("Mail.Send"))
   await new Promise(r => setTimeout(r, 30))
-  assert.match(h.tools.get("m365_list")!.description, /work: Pat Lee <pat@acme\.example> in acme\.example; 3 unread in Inbox/)
+  assert.match(h.tools.get("m365_list")!.description, /work: Pat Lee <pat@acme\.example> in acme\.example/)
+  assert.doesNotMatch(h.tools.get("m365_list")!.description, /unread/, "the unread count stays out of the tool description (it would break every session's prompt cache)")
   const token = (await (await h.vault()).get("work", "access-token"))!
   assert.ok(!JSON.stringify(await h.call("m365_list", {})).includes(token), "tokens never reach the agent")
 })
