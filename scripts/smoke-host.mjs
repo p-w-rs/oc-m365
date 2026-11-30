@@ -10,7 +10,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { startFakeMicrosoft } from "../plugin/testms.ts"
 
-const OPENCODE_VERSION = "2.4.2"
+const OPENCODE_VERSION = "2.4.3"
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const cliPackage = `@opencode/cli-${process.platform}-${process.arch}`
 const binary = path.join(root, ".local", `host-${OPENCODE_VERSION}`, "node_modules", cliPackage, "bin", "opencode")
