@@ -46,6 +46,12 @@ run; sending and sharing, deletes, admin and unknown writes ask. Editable in the
 GUI (`/m365`, the Review-pane **+** menu, or **Settings → Microsoft 365**);
 **Allow always** on a prompt writes allow.
 
+## In the terminal
+
+The OpenCode TUI has the same view: type `/m365` (or pick it in the command palette,
+Ctrl-P). It shows your accounts, sign-in in the browser or with a code, tenant and access, the request for IT when approval is required, permissions, and export and import. Secrets are typed into a masked field and go straight to the plugin,
+as in the desktop app; the agent only learns that they are set. The desktop app is unchanged.
+
 ## Install
 
 Requires the current [OpenCode](https://opencode.ai) (2.4.3; CLI or Desktop) and [Pixi](https://pixi.sh); macOS or Linux.
