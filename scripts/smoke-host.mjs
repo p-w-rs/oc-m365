@@ -43,6 +43,7 @@ const calls = [
   { name: "m365_account_upsert", input: { id: "work", tenant: "acme.example", email: "pat@acme.example", label: "Work" } },
   { name: "m365_signin", input: { account: "work" } },
   { name: "m365_signin", input: { account: "work", wait: 30 } },
+  { name: "m365_list", input: {} },
   { name: "m365_graph", input: { path: "/me/messages?$top=5&$select=subject,from" } },
   { name: "m365_graph", input: { method: "POST", path: "/me/sendMail", body: { message: { subject: "Smoke", body: { contentType: "Text", content: "hi" }, toRecipients: [{ emailAddress: { address: "boss@acme.example" } }] } } } },
 ]
@@ -112,9 +113,11 @@ try {
   assert.ok(stdout.includes("OC_M365_SMOKE_COMPLETE"), "run completed")
   assert.doesNotMatch(stderr, /\[oc-m365\] (disabled|could not|tool reload failed|skill not registered)/, "no plugin warnings")
   assert.match(descriptions[0], /No Microsoft 365 accounts are configured yet/)
-  assert.match(descriptions.at(-1), /work: Pat Lee <pat@acme\.example> in acme\.example; 3 unread in Inbox \(Work\)/, "inventory refreshed live")
+  assert.match(descriptions.at(-1), /work: Pat Lee <pat@acme\.example> in acme\.example \(Work\)/, "inventory refreshed live")
+  assert.doesNotMatch(descriptions.at(-1), /\d+ unread/, "live data stays out of the tool description (a change would re-read the whole cached request)")
   assert.match(prompts[0], /m365/, "the m365 skill is offered")
   const all = toolResults.join("\n")
+  assert.match(all, /"unreadInbox": 3/, "m365_list shows the unread count")
   assert.match(all, /"status": "done"/, "browser sign-in completed")
   assert.match(all, /Budget review/, "mail read")
   assert.deepEqual(ms.sent.at(-1), { subject: "Smoke", to: "boss@acme.example" }, "sent after the prompt was approved")
