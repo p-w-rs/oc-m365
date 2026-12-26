@@ -1,0 +1,16 @@
+#:schema ../node_modules/@opencode/plugin-gui/gui-experimental/plugin.schema.json
+id = "oc-m365"
+name = "Microsoft 365"
+version = "1.2.0"
+contract = "1.22"
+entry = "init.ts"
+description = "The Microsoft 365 tab of Settings › Accounts: sign-in and what agents may do"
+capabilities = ["server-rpc"]
+license = "UNLICENSED"
+
+[[settings_search]]
+id = "accounts"
+page = "accounts"
+title = "Accounts › Microsoft 365"
+description = "Microsoft 365 sign-in and permissions for agents"
+keywords = "microsoft m365 outlook mail calendar teams onedrive sharepoint oc-m365 export import"

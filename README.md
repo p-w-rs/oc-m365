@@ -42,15 +42,15 @@ Per account, for mail, calendar, Teams & chat, OneDrive & SharePoint, people &
 directory and other: read, change, **send / share (others see it)**, delete,
 admin; plus edit/remove account. Each request is classified by method and path
 (every request in a `$batch`). Defaults: reading and changing your own things
-run; sending and sharing, deletes, admin and unknown writes ask. Editable in the
-GUI (`/m365`, the Review-pane **+** menu, or **Settings → Microsoft 365**);
+run; sending and sharing, deletes, admin and unknown writes ask. Editable in the Microsoft 365 tab of **Settings ›
+Accounts** in the Desktop app, or with `/m365` in the terminal;
 **Allow always** on a prompt writes allow.
 
 ## In the terminal
 
 The OpenCode TUI has the same view: type `/m365` (or pick it in the command palette,
 Ctrl-P). It shows your accounts, sign-in in the browser or with a code, tenant and access, the request for IT when approval is required, permissions, and export and import. Secrets are typed into a masked field and go straight to the plugin,
-as in the desktop app; the agent only learns that they are set. The desktop app is unchanged.
+as in the desktop app; the agent only learns that they are set.
 
 ## Install
 
@@ -61,7 +61,10 @@ pixi exec git clone https://github.com/p-w-rs/oc-m365.git && cd oc-m365   # git 
 pixi run --locked install          # runs the tests, then installs a verified snapshot into your OpenCode config
 ```
 
-OpenCode picks up the change by itself (or use `/reload`). Then open **Settings → Microsoft 365** (or `/m365` in a session) and add an account, or from a terminal: `pixi run signin work --tenant company.com --email you@company.com`.
+OpenCode picks up the change by itself (or use `/reload`).
+Then open **Settings › Accounts › Microsoft 365** (or `/m365`
+in a session) and add an account, or from a terminal: `pixi run signin work --tenant company.com --email
+you@company.com`.
 Agents can also set things up for you when you ask.
 
 ```sh
